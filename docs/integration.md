@@ -9,10 +9,6 @@ RSocket gateway.
     [Spring WebFlux Cookbook](https://hantsy.github.io/spring-reactive-sample/other/rsocket/integration/).
     This page only walks through the **integration client and server** samples of this repository.
 
-!!! tip
-    The sources of these examples live in the [integration](https://github.com/hantsy/rsocket-sample/tree/master/integration) folder of this
-    repository.
-
 ## Getting started
 
 Alongside the RSocket starter, add Spring Integration and its RSocket support.

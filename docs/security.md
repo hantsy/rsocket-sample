@@ -143,7 +143,4 @@ RSocketStrategiesCustomizer rSocketStrategiesCustomizer() {
     Bearer tokens are supported as well, the `BearerTokenAuthenticationEncoder` encodes a token
     that is validated by the resource server configuration of Spring Security.
 
-!!! tip
-    The sources of this guide live in the [security](https://github.com/hantsy/rsocket-sample/tree/master/security) folder of this repository.
-
-Check the source codes of the **security** sample in this repository.
+Check the source codes of the [**security**](https://github.com/hantsy/rsocket-sample/tree/master/security) sample in this repository.

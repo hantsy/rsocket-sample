@@ -112,8 +112,4 @@ class GreetingController {
     of the server side is the one the client sends the requests with. Both are created by Spring
     Messaging, they are not the same object.
 
-!!! tip
-    The sources of this guide live in the [server-requester](https://github.com/hantsy/rsocket-sample/tree/master/server-requester) folder of this
-    repository.
-
-Check the source codes of the **server-requester** sample in this repository.
+Check the source codes of the [**server-requester**](https://github.com/hantsy/rsocket-sample/tree/master/server-requester) sample in this repository.
