@@ -10,10 +10,8 @@ the RSocket setup frame and the routes of the requests.
 
 ## Getting Started
 
-The **security** sample of this repository secures the RSocket setup frame and the routes of
-the requests with Spring Security.
-
-### The dependencies
+Add the following dependencies to your Spring Boot project to enable Spring Security support for
+RSocket.
 
 ```xml
 <dependency>
