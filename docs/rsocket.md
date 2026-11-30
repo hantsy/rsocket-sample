@@ -1,4 +1,4 @@
-# The RSocket Protocol
+# Introducing RSocket
 
 [RSocket](https://rsocket.io) is an application protocol that runs on top of a transport protocol
 such as TCP, WebSocket or Aeron. It was designed for reactive applications: a single connection
@@ -69,7 +69,7 @@ spring.rsocket.server.transport=tcp
 
 With the `websocket` transport in a WebFlux application the RSocket endpoint is mounted on the
 web server itself, `spring.rsocket.server.mapping-path=/rsocket` declares the path it is
-served from.
+served from. See the [websocket](https://github.com/hantsy/rsocket-sample/tree/master/websocket) sample for the complete application.
 
 ## The RSocket Java APIs
 
@@ -115,8 +115,8 @@ RSocketConnector.create()
 The payload is the unit of the exchange, `DefaultPayload.create(...)` builds one and
 `payload.getDataUtf8()` reads it as a String.
 
-The **vanilla** sample of this repository contains one example per interaction model, the
-`RequestResponseExample`, `RequestStreamExample`, `FireAndForgetExample` and
+The [vanilla](https://github.com/hantsy/rsocket-sample/tree/master/vanilla) sample of this repository contains one example per interaction
+model, the `RequestResponseExample`, `RequestStreamExample`, `FireAndForgetExample` and
 `RequestChannelExample` classes.
 
 ## The Spring APIs
@@ -129,5 +129,9 @@ Spring Messaging builds on the same protocol and adds the messaging abstractions
   are dispatched by route.
 * **`RSocketStrategies`** - the codecs, the payloads are encoded and decoded with Jackson.
 
-Continue with [Getting Started with Spring Boot](getting-started.md) to build a client and a
-server with these APIs.
+!!! tip
+    The sources of the examples in this guide live in the [vanilla](https://github.com/hantsy/rsocket-sample/tree/master/vanilla) folder of this
+    repository.
+
+Continue with [Getting Started](getting-started.md) to build a client and a server with these
+APIs.

@@ -13,11 +13,9 @@ connection:
 - fire-and-forget (no response)
 - channel (bi-directional streams)
 
-## Guides
-
-* [The RSocket Protocol](rsocket.md) - the protocol, the underlying transports and the RSocket
+* [Introducing RSocket](rsocket.md) - the protocol, the underlying transports and the RSocket
   Java APIs.
-* [Getting Started with Spring Boot](getting-started.md) - a client and a server built with the
+* [Getting Started](getting-started.md) - a client and a server built with the
   Spring Boot RSocket starter.
 * [RSocket with Spring Security](security.md) - securing the setup frame and the routes of the
   requests.
@@ -42,23 +40,23 @@ repository, so each of them is built and released on its own.
 
 | Sample | Description |
 | ------ | ----------- |
-| **vanilla** | The plain rsocket-java API, one example per interaction model. |
-| **tcp** | Spring Boot based application using the TCP protocol between the client and the server. |
-| **websocket** | The same as **tcp**, but WebSocket is used as the transport protocol in a WebFlux server. |
-| **security** | Spring Security RSocket integration. |
-| **server-requester** | Sending messages to the client via the server side `RSocketRequester`. |
-| **integration** | Spring Integration RSocket inbound and outbound gateways. |
-| **crud** | Client and server CRUD interaction sample. |
+| [**vanilla**](https://github.com/hantsy/rsocket-sample/tree/master/vanilla) | The plain rsocket-java API, one example per interaction model. |
+| [**tcp**](https://github.com/hantsy/rsocket-sample/tree/master/tcp) | Spring Boot based application using the TCP protocol between the client and the server. |
+| [**websocket**](https://github.com/hantsy/rsocket-sample/tree/master/websocket) | The same as **tcp**, but WebSocket is used as the transport protocol in a WebFlux server. |
+| [**security**](https://github.com/hantsy/rsocket-sample/tree/master/security) | Spring Security RSocket integration. |
+| [**server-requester**](https://github.com/hantsy/rsocket-sample/tree/master/server-requester) | Sending messages to the client via the server side `RSocketRequester`. |
+| [**integration**](https://github.com/hantsy/rsocket-sample/tree/master/integration) | Spring Integration RSocket inbound and outbound gateways. |
+| [**crud**](https://github.com/hantsy/rsocket-sample/tree/master/crud) | Client and server CRUD interaction sample. |
 
 The **integration** sample is made up of the following projects:
 
 | Sample | Description |
 | ------ | ----------- |
-| **client** | Sending messages to the server via the Spring Integration RSocket OutboundGateway. |
-| **client-regular** | A simple example using the Spring Boot RSocket starter, aka `RSocketRequester`. |
-| **server-vanilla** | Handling the messages via the Spring Integration RSocket InboundGateway. |
-| **server** | Similar to **server-vanilla**, but it reuses the Spring Boot RSocket starter and declares the `ServerRSocketConnector` bean through the `ServerRSocketMessageHandler`. |
-| **server-regular** | A simple example using the Spring Boot RSocket starter, aka `@Controller` and `@MessageMapping`. |
+| [**client**](https://github.com/hantsy/rsocket-sample/tree/master/integration/client) | Sending messages to the server via the Spring Integration RSocket OutboundGateway. |
+| [**client-regular**](https://github.com/hantsy/rsocket-sample/tree/master/integration/client-regular) | A simple example using the Spring Boot RSocket starter, aka `RSocketRequester`. |
+| [**server-vanilla**](https://github.com/hantsy/rsocket-sample/tree/master/integration/server-vanilla) | Handling the messages via the Spring Integration RSocket InboundGateway. |
+| [**server**](https://github.com/hantsy/rsocket-sample/tree/master/integration/server) | Similar to **server-vanilla**, but it reuses the Spring Boot RSocket starter and declares the `ServerRSocketConnector` bean through the `ServerRSocketMessageHandler`. |
+| [**server-regular**](https://github.com/hantsy/rsocket-sample/tree/master/integration/server-regular) | A simple example using the Spring Boot RSocket starter, aka `@Controller` and `@MessageMapping`. |
 
 ## References
 

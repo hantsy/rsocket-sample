@@ -10,9 +10,9 @@ The documentation is built with [MkDocs Material](https://squidfunk.github.io/mk
 the sources live in the [docs](./docs) folder and are published on
 [GitHub Pages](https://hantsy.github.io/rsocket-sample/).
 
-* [The RSocket Protocol](https://hantsy.github.io/rsocket-sample/rsocket/)
+* [Introducing RSocket](https://hantsy.github.io/rsocket-sample/rsocket/)
 
-* [Getting Started with Spring Boot](https://hantsy.github.io/rsocket-sample/getting-started/)
+* [Getting Started](https://hantsy.github.io/rsocket-sample/getting-started/)
 
 * [RSocket with Spring Security](https://hantsy.github.io/rsocket-sample/security/)
 

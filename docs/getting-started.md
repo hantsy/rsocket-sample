@@ -1,4 +1,4 @@
-# Getting Started with Spring Boot
+# Getting Started
 
 Spring Boot ships an auto-configured RSocket server and a `RSocketRequester.Builder`, so a
 client and a server are only a few lines of code. This guide walks through the **tcp** sample of
@@ -150,6 +150,10 @@ class Greeting {
 }
 ```
 
+!!! tip
+    The sources of this guide live in the [tcp](https://github.com/hantsy/rsocket-sample/tree/master/tcp) folder of this repository, the
+    [websocket](https://github.com/hantsy/rsocket-sample/tree/master/websocket) sample shows the same application over the WebSocket transport.
+
 Start the client and the server respectively, then try to access the endpoints by `curl`.
 
 ```bash
@@ -186,4 +190,4 @@ public RSocketRequester rSocketRequester(RSocketRequester.Builder b,
 }
 ```
 
-Check the source codes from [Github](https://github.com/hantsy/rsocket-sample).
+Check the source codes from [Github](https://github.com/hantsy/rsocket-sample/tree/master).
