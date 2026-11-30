@@ -10,11 +10,23 @@ The documentation is built with [MkDocs Material](https://squidfunk.github.io/mk
 the sources live in the [docs](./docs) folder and are published on
 [GitHub Pages](https://hantsy.github.io/rsocket-sample/).
 
-* [Using RSocket with Spring Boot](https://hantsy.github.io/rsocket-sample/guide/)([medium's link](https://medium.com/@hantsy/using-rsocket-with-spring-boot-cfc67924d06a))
+* [The RSocket Protocol](https://hantsy.github.io/rsocket-sample/rsocket/)
 
-* [Building a CRUD application with RSocket and Spring](https://hantsy.github.io/rsocket-sample/crud/)
+* [Getting Started with Spring Boot](https://hantsy.github.io/rsocket-sample/getting-started/)
+
+* [RSocket with Spring Security](https://hantsy.github.io/rsocket-sample/security/)
+
+* [Server Side RSocketRequester](https://hantsy.github.io/rsocket-sample/server-requester/)
 
 * [RSocket with Spring Integration](https://hantsy.github.io/rsocket-sample/integration/)
+
+## Blog
+
+The original articles published on Medium are kept in the [docs/blog](./docs/blog) folder.
+
+* [Using RSocket with Spring Boot](https://hantsy.github.io/rsocket-sample/blog/using-rsocket-with-spring-boot/)([medium's link](https://medium.com/@hantsy/using-rsocket-with-spring-boot-cfc67924d06a))
+
+* [Building a CRUD application with RSocket and Spring](https://hantsy.github.io/rsocket-sample/blog/building-a-crud-application/)
 
 ## Sample Codes
 

@@ -15,12 +15,25 @@ connection:
 
 ## Guides
 
-* [Using RSocket with Spring Boot](guide.md) - the plain rsocket-java API and the Spring Boot
-  integration.
-* [Building a CRUD application with RSocket and Spring](crud.md) - a client and a server that
-  exchange R2DBC backed posts.
+* [The RSocket Protocol](rsocket.md) - the protocol, the underlying transports and the RSocket
+  Java APIs.
+* [Getting Started with Spring Boot](getting-started.md) - a client and a server built with the
+  Spring Boot RSocket starter.
+* [RSocket with Spring Security](security.md) - securing the setup frame and the routes of the
+  requests.
+* [Server Side RSocketRequester](server-requester.md) - pushing messages from the server to its
+  clients.
 * [RSocket with Spring Integration](integration.md) - the Spring Integration inbound and outbound
   gateway samples.
+
+## Blog
+
+The articles below were published on Medium, they are kept here for reference.
+
+* [Using RSocket with Spring Boot](blog/using-rsocket-with-spring-boot.md) - the original
+  walkthrough of the rsocket-java API and the Spring Boot integration.
+* [Building a CRUD Application](blog/building-a-crud-application.md) - the original walkthrough of
+  the **crud** sample, a client and a server that exchange R2DBC backed posts.
 
 ## Samples
 
