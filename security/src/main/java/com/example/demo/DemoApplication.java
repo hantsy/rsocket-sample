@@ -8,6 +8,8 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.boot.rsocket.messaging.RSocketStrategiesCustomizer;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.codec.json.JacksonJsonDecoder;
+import org.springframework.http.codec.json.JacksonJsonEncoder;
 import org.springframework.messaging.handler.annotation.MessageMapping;
 import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.rsocket.EnableRSocketSecurity;
@@ -38,12 +40,13 @@ public class DemoApplication {
 @Configuration
 @EnableRSocketSecurity
 class SecurityConfig {
-//    @Bean
-//    RSocketStrategiesCustomizer rSocketStrategiesCustomizer() {
-//        return (b) -> b.decoder(new BasicAuthenticationDecoder(), new Jackson2JsonDecoder())
-//                .encoder(new BasicAuthenticationEncoder(), new Jackson2JsonEncoder())
-//                .build();
-//    }
+
+    @Bean
+    RSocketStrategiesCustomizer rSocketStrategiesCustomizer() {
+        return (b) -> b.decoder(new BasicAuthenticationDecoder(), new JacksonJsonDecoder())
+                .encoder(new BasicAuthenticationEncoder(), new JacksonJsonEncoder())
+                .build();
+    }
 
     @Bean
     public PayloadSocketAcceptorInterceptor rsocketInterceptor(RSocketSecurity rsocket) {

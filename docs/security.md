@@ -114,13 +114,30 @@ they are decoded with the matching `BasicAuthenticationDecoder`, and the `basicA
 customizer of `RSocketSecurity` wires both of them.
 
 ```java
+import org.springframework.boot.rsocket.messaging.RSocketStrategiesCustomizer;
+import org.springframework.http.codec.json.JacksonJsonDecoder;
+import org.springframework.http.codec.json.JacksonJsonEncoder;
+import org.springframework.security.rsocket.metadata.BasicAuthenticationDecoder;
+import org.springframework.security.rsocket.metadata.BasicAuthenticationEncoder;
+
 @Bean
 RSocketStrategiesCustomizer rSocketStrategiesCustomizer() {
-    return (b) -> b.decoder(new BasicAuthenticationDecoder(), new Jackson2JsonDecoder())
-            .encoder(new BasicAuthenticationEncoder(), new Jackson2JsonEncoder())
+    return (b) -> b.decoder(new BasicAuthenticationDecoder(), new JacksonJsonDecoder())
+            .encoder(new BasicAuthenticationEncoder(), new JacksonJsonEncoder())
             .build();
 }
 ```
+
+!!! note
+    Spring Boot 4 registers the Jackson 3 codecs, the `JacksonJsonDecoder` and the
+    `JacksonJsonEncoder`, with the `RSocketStrategies` out of the box, so they only have to be
+    declared here when they are customized. The Jackson 2 flavours, the `Jackson2JsonDecoder` and
+    the `Jackson2JsonEncoder`, are not on the classpath anymore.
+
+!!! note
+    Spring Security 7 moved the `BasicAuthenticationDecoder` and the `BasicAuthenticationEncoder`
+    to the `org.springframework.security.rsocket.metadata` package, and Spring Boot 4 moved the
+    `RSocketStrategiesCustomizer` to the `org.springframework.boot.rsocket.messaging` package.
 
 !!! note
     Bearer tokens are supported as well, the `BearerTokenAuthenticationEncoder` encodes a token
