@@ -1,22 +1,25 @@
 # Building a CRUD application with RSocket and Spring
 
-In [the last post](https://medium.com/@hantsy/using-rsocket-with-spring-boot-cfc67924d06a), we explored the basic RSocket support in Spring and Spring Boot. In this post, we will create a CRUD application which is closer to the real world applications.
+In [the previous guide](guide.md), we explored the basic RSocket support in Spring and Spring Boot.
+In this guide, we create a CRUD application which is closer to the real world applications.
 
-We will create a *client* and *server* applications to demonstrate the interactions between RSocket client and server side.
+We create a *client* and a *server* application to demonstrate the interactions between the RSocket
+client and the server side.
 
-Firstly let's create the server application. 
+Firstly let's create the server application.
 
-You can simply generate a project template from [Spring initializr](https://start.spring.io), set the following properties.
+You can simply generate a project template from [Spring Initializr](https://start.spring.io), set the
+following properties.
 
-
-* Build: Maven 
-* Java: 11 
-* Spring Boot version: 2.3.0.M3(I preferred the new version for practicing  new techniques)
+* Build: Maven
+* Java: 21
+* Spring Boot version: 4.2.0
 * Dependencies: RSocket, Spring Data R2dbc, H2 Database, Lombok
 
-> If you are new to Spring Data R2dbc, check the post [ Accessing RDBMS with Spring Data R2dbc](https://medium.com/@hantsy/reactive-accessing-rdbms-with-spring-data-r2dbc-d6e453f2837e).
+> If you are new to Spring Data R2dbc, check the post
+> [Accessing RDBMS with Spring Data R2dbc](https://medium.com/@hantsy/reactive-accessing-rdbms-with-spring-data-r2dbc-d6e453f2837e).
 
-In the server application, we will use RSocket to serve a RSocket server via TCP protocol.
+In the server application, we use RSocket to serve a RSocket server via the TCP protocol.
 
 Open the *src/main/resources/application.properties*, add the following properties.
 
@@ -25,7 +28,7 @@ spring.rsocket.server.port=7000
 spring.rsocket.server.transport=tcp
 ```
 
-Like what I have done in the former posts, firstly create a simple POJO.
+Firstly create a simple POJO.
 
 ```java
 @Data
@@ -52,7 +55,6 @@ class Post {
 And create a simple Repository for `Post`.
 
 ```java
-
 interface PostRepository extends R2dbcRepository<Post, Integer> {
 }
 ```
@@ -70,7 +72,7 @@ class PostController {
     public Flux<Post> all() {
         return this.posts.findAll();
     }
-    
+
     @MessageMapping("posts.findById.{id}")
     public Mono<Post> get(@DestinationVariable("id") Integer id) {
         return this.posts.findById(id);
@@ -101,37 +103,22 @@ class PostController {
 }
 ```
 
-Create a `schema.sql` and a `data.sql` to create tables and initialize the data.
+Create a `schema.sql` and a `data.sql` to create the table and initialize the data.
 
 ```sql
 -- schema.sql
-CREATE TABLE posts (id SERIAL PRIMARY KEY, title VARCHAR(255), content VARCHAR(255));
+CREATE TABLE IF NOT EXISTS posts (id SERIAL PRIMARY KEY, title VARCHAR(255), content VARCHAR(255));
 ```
 
 ```sql
 -- data.sql
 DELETE FROM posts;
-INSERT INTO  posts (title, content) VALUES ('post one in data.sql', 'content of post one in data.sql');
+INSERT INTO posts (title, content) VALUES ('post one in data.sql', 'content of post one in data.sql');
 ```
-> Note: In the Spring 2.3.0.M3,  Spring Data R2dbc is merged in the Spring Data release train. But unfortunately, the auto-configuration of `ConnectionFactoryInitializer` is NOT ported.
 
-To make sure the the `schema.sql` and `data.sql` are loaded and executed at the application startup, declare a `ConnectionFactoryInitializer` bean yourself.
-
-```java
-@Bean
-public ConnectionFactoryInitializer initializer(ConnectionFactory connectionFactory) {
-
-    ConnectionFactoryInitializer initializer = new ConnectionFactoryInitializer();
-    initializer.setConnectionFactory(connectionFactory);
-
-    CompositeDatabasePopulator populator = new CompositeDatabasePopulator();
-    populator.addPopulators(new ResourceDatabasePopulator(new ClassPathResource("schema.sql")));
-    populator.addPopulators(new ResourceDatabasePopulator(new ClassPathResource("data.sql")));
-    initializer.setDatabasePopulator(populator);
-
-return initializer;
-}
-```
+!!! note
+    Since Spring Boot 2.5 the `schema.sql` and `data.sql` files in the classpath are executed
+    automatically, there is no need to declare a `ConnectionFactoryInitializer` bean anymore.
 
 Start the server application.
 
@@ -141,22 +128,27 @@ mvn spring-boot:run
 
 Now let's move to the client application.
 
-Similarly, generate a project template from [Spring Initializr](https://start.spring.io), in the *Dependencies* area, ensure you have chosen  *WebFlux*, *RSocket*, *Lombok*.
+Similarly, generate a project template from [Spring Initializr](https://start.spring.io), in the
+*Dependencies* area, ensure you have chosen *WebFlux*, *RSocket*, *Lombok*.
 
-The client application is a generic Webflux application, but uses `RSocketRequester` to shake hands with the RSocket server.
+The client application is a generic Webflux application, but uses `RSocketRequester` to shake hands
+with the RSocket server.
 
-Declare a `RSocketRequester` bean to connect localhost:7000 via the TCP protocol.
+Declare a `RSocketRequester` bean to connect to localhost:7000 via the TCP protocol.
 
 ```java
 @Bean
-public RSocketRequester rSocketRequester(RSocketRequester.Builder b) {
+public RSocketRequester rSocketRequester(RSocketRequester.Builder b,
+        @Value("${rsocket.client.host:localhost}") String host,
+        @Value("${rsocket.client.port:7000}") int port) {
     return b.dataMimeType(MimeTypeUtils.APPLICATION_JSON)
-        .connectTcp("localhost", 7000)
-        .block();
+            .connect(TcpClientTransport.create(host, port))
+            .block();
 }
 ```
 
-Create a generic `RestController` and use the `RSocketRequester` bean to communicate with the RSocket server.
+Create a generic `RestController` and use the `RSocketRequester` bean to communicate with the
+RSocket server.
 
 ```java
 @Slf4j
@@ -188,20 +180,21 @@ class PostClientController {
 
     @PutMapping("{id}")
     Mono<Post> update(@PathVariable Integer id, @RequestBody Post post) {
-        return this.requester.route("posts.update."+ id)
+        return this.requester.route("posts.update." + id)
                 .data(post)
                 .retrieveMono(Post.class);
     }
 
     @DeleteMapping("{id}")
     Mono<Void> delete(@PathVariable Integer id) {
-        return this.requester.route("posts.deleteById."+ id).send();
+        return this.requester.route("posts.deleteById." + id).send();
     }
 
 }
 ```
 
-Create a  POJO `Post` to present the RSocket message payload  that transferred between the client and server side.
+Create a POJO `Post` to present the RSocket message payload that is transferred between the client
+and the server side.
 
 ```java
 @Data
@@ -215,34 +208,22 @@ class Post {
     private String content;
 }
 ```
+
 Start up the client application.
 
 Try to test the CRUD operations by curl.
 
-
-```bash 
+```bash
 # curl http://localhost:8080/posts
 [{"id":1,"title":"post one in data.sql","content":"content of post one in data.sql"},{"id":2,"title":"Post one","content":"The content of post one"},{"id":3,"title":"Post tow","content":"The content of post tow"}]
 
 # curl http://localhost:8080/posts/1
 {"id":1,"title":"post one in data.sql","content":"content of post one in data.sql"}
 
-# curl http://localhost:8080/posts/3
-{"id":3,"title":"Post tow","content":"The content of post tow"}
-
-# curl http://localhost:8080/posts/2
-{"id":2,"title":"Post one","content":"The content of post one"}
-
-# curl http://localhost:8080/posts -d "{\"title\":\"my save title\", \"content\":\"my content of my post\"}" -H "Content-Type:application/json" -X POST
+# curl http://localhost:8080/posts -d "{"title":"my save title", "content":"my content of my post"}" -H "Content-Type:application/json" -X POST
 {"id":4,"title":"my save title","content":"my content of my post"}
 
-# curl http://localhost:8080/posts
-[{"id":1,"title":"post one in data.sql","content":"content of post one in data.sql"},{"id":2,"title":"Post one","content":"The content of post one"},{"id":3,"title":"Post tow","content":"The content of post tow"},{"id":4,"title":"my save title","content":"update my content of my post"}]
-
 # curl http://localhost:8080/posts/4 -X DELETE
-
-# curl http://localhost:8080/posts
-[{"id":1,"title":"post one in data.sql","content":"content of post one in data.sql"},{"id":2,"title":"Post one","content":"The content of post one"},{"id":3,"title":"Post tow","content":"The content of post tow"}]
 ```
 
 As a bonus, try to add a filter to find the posts by keyword.
@@ -254,7 +235,7 @@ In the server application, create a new method in the `PostRepository`.
 Flux<Post> findByTitleContains(String name);
 ```
 
-And in the `PostController` ,  create a new route to handle this request from client.
+And in the `PostController`, create a new route to handle this request from the client.
 
 ```java
 class PostController {
@@ -267,7 +248,7 @@ class PostController {
 }
 ```
 
-In the client side, change the `PostClientController` 's  `all` method to the following:
+In the client side, change the `PostClientController`'s `all` method to the following:
 
 ```java
 class PostClientController {
@@ -281,11 +262,10 @@ class PostClientController {
                     .retrieveFlux(Post.class);
         }
     }
-    //... 
-}    
+    //...
+}
 ```
 
 Now, try to add an extra `title` request parameter to access http://localhost:8080/posts.
 
 Get the [source codes](https://github.com/hantsy/rsocket-sample/tree/master/crud) from my Github.
-

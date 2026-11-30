@@ -1,0 +1,57 @@
+name: build
+
+on:
+  push:
+    branches:
+      - master
+  pull_request:
+    branches:
+      - master
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        module:
+          - crud/client
+          - crud/server
+          - integration/client
+          - integration/client-regular
+          - integration/server
+          - integration/server-regular
+          - integration/server-vanilla
+          - security
+          - server-requester/client
+          - server-requester/server
+          - tcp/client
+          - tcp/server
+          - vanilla
+          - websocket/client
+          - websocket/server
+    steps:
+      - uses: actions/checkout@v7
+      - name: Set up Java
+        uses: actions/setup-java@v6
+        with:
+          distribution: "temurin"
+          java-version: 25
+          cache: "maven"
+
+      - name: Build with Maven
+        run: mvn -B -q clean package --file ${{ matrix.module }}/pom.xml
+
+  docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: 3.x
+      - run: |
+          pip install mkdocs-material
+          pip install mkdocs-git-revision-date-plugin
+
+      - name: Build the documentation
+        run: mkdocs build --strict

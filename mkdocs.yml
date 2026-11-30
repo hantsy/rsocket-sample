@@ -1,0 +1,62 @@
+site_name: "RSocket by Examples"
+
+repo_url: https://github.com/hantsy/rsocket-sample
+repo_name: hantsy/rsocket-sample
+theme:
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: pink
+      accent: pink
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  name: material
+  features:
+    - content.code.copy
+    - search.suggest
+    - navigation.expand
+    - navigation.indexes
+  icon:
+    repo: fontawesome/brands/git-alt
+
+copyright: Copyright &copy;2024-2026 Hantsy
+extra:
+  social:
+    - icon: fontawesome/brands/twitter
+      link: https://twitter.com/hantsy
+    - icon: fontawesome/brands/linkedin
+      link: https://linkedin.com/in/hantsy
+    - icon: fontawesome/brands/medium
+      link: https://medium.com/@hantsy
+    - icon: fontawesome/brands/github
+      link: https://github.com/hantsy
+
+markdown_extensions:
+  - meta
+  - admonition
+  - toc:
+      toc_depth: 3
+      permalink: true
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.inlinehilite
+  - pymdownx.snippets
+  - pymdownx.superfences
+plugins:
+  - search
+  - git-revision-date
+
+nav:
+  - Preface: index.md
+  - Guides:
+      - "Using RSocket with Spring Boot": guide.md
+      - "Building a CRUD Application": crud.md
+      - "RSocket with Spring Integration": integration.md
