@@ -1,156 +1,86 @@
-# Dependabot configuration for dependency updates.
-# The repository is a set of standalone Maven modules (no root aggregator pom),
-# so every module directory needs its own entry.
+# Dependabot covers every sample project in this repository.
+#
+# Each project is a standalone Maven build (there is no aggregator POM), so all
+# of them are listed in the "directories" list of the Maven update entry.
+#
+# The Maven update entry groups the dependency updates by ecosystem instead of
+# opening one pull request per dependency:
+#   spring        - Spring Boot, Spring Framework, Spring Integration,
+#                   Spring Security, Reactor and Micrometer
+#   rsocket       - the RSocket runtime (io.rsocket)
+#   testing       - JUnit, Mockito, AssertJ, Hamcrest and Awaitility
+#   database      - R2DBC drivers and H2
+#   lombok        - the Lombok annotation processor
+#   maven-plugins - the Maven plugins declared by the projects
+#
+# The groups use "group-by: dependency-name", so a dependency bump lands as a
+# single pull request that touches every project using it, instead of one
+# pull request per project.
+#
+# The Spring starters and the Maven plugins inherit their version from the
+# spring-boot-starter-parent POM, so Dependabot never proposes updates for
+# them on their own; they follow the parent POM bump.
+#
+# Note: Dependabot does not propose snapshot or pre-release versions for Maven
+# dependencies.
 # https://docs.github.com/en/code-security/dependabot/working-with-dependabot/dependabot-options-reference
-
 version: 2
 updates:
+  # Java / Maven projects
   - package-ecosystem: "maven"
-    directory: "/vanilla"
+    directories:
+      - "/crud/client"
+      - "/crud/server"
+      - "/integration/client"
+      - "/integration/client-regular"
+      - "/integration/server"
+      - "/integration/server-regular"
+      - "/integration/server-vanilla"
+      - "/security"
+      - "/server-requester/client"
+      - "/server-requester/server"
+      - "/tcp/client"
+      - "/tcp/server"
+      - "/vanilla"
+      - "/websocket/client"
+      - "/websocket/server"
     schedule:
       interval: "weekly"
+    open-pull-requests-limit: 10
+    assignees:
+      - "hantsy"
+    labels:
+      - "dependencies"
     groups:
-      minor-and-patch:
-        update-types:
-          - "minor"
-          - "patch"
-
-  - package-ecosystem: "maven"
-    directory: "/crud/client"
-    schedule:
-      interval: "weekly"
-    groups:
-      minor-and-patch:
-        update-types:
-          - "minor"
-          - "patch"
-
-  - package-ecosystem: "maven"
-    directory: "/crud/server"
-    schedule:
-      interval: "weekly"
-    groups:
-      minor-and-patch:
-        update-types:
-          - "minor"
-          - "patch"
-
-  - package-ecosystem: "maven"
-    directory: "/integration/client"
-    schedule:
-      interval: "weekly"
-    groups:
-      minor-and-patch:
-        update-types:
-          - "minor"
-          - "patch"
-
-  - package-ecosystem: "maven"
-    directory: "/integration/client-regular"
-    schedule:
-      interval: "weekly"
-    groups:
-      minor-and-patch:
-        update-types:
-          - "minor"
-          - "patch"
-
-  - package-ecosystem: "maven"
-    directory: "/integration/server"
-    schedule:
-      interval: "weekly"
-    groups:
-      minor-and-patch:
-        update-types:
-          - "minor"
-          - "patch"
-
-  - package-ecosystem: "maven"
-    directory: "/integration/server-regular"
-    schedule:
-      interval: "weekly"
-    groups:
-      minor-and-patch:
-        update-types:
-          - "minor"
-          - "patch"
-
-  - package-ecosystem: "maven"
-    directory: "/integration/server-vanilla"
-    schedule:
-      interval: "weekly"
-    groups:
-      minor-and-patch:
-        update-types:
-          - "minor"
-          - "patch"
-
-  - package-ecosystem: "maven"
-    directory: "/security"
-    schedule:
-      interval: "weekly"
-    groups:
-      minor-and-patch:
-        update-types:
-          - "minor"
-          - "patch"
-
-  - package-ecosystem: "maven"
-    directory: "/server-requester/client"
-    schedule:
-      interval: "weekly"
-    groups:
-      minor-and-patch:
-        update-types:
-          - "minor"
-          - "patch"
-
-  - package-ecosystem: "maven"
-    directory: "/server-requester/server"
-    schedule:
-      interval: "weekly"
-    groups:
-      minor-and-patch:
-        update-types:
-          - "minor"
-          - "patch"
-
-  - package-ecosystem: "maven"
-    directory: "/tcp/client"
-    schedule:
-      interval: "weekly"
-    groups:
-      minor-and-patch:
-        update-types:
-          - "minor"
-          - "patch"
-
-  - package-ecosystem: "maven"
-    directory: "/tcp/server"
-    schedule:
-      interval: "weekly"
-    groups:
-      minor-and-patch:
-        update-types:
-          - "minor"
-          - "patch"
-
-  - package-ecosystem: "maven"
-    directory: "/websocket/client"
-    schedule:
-      interval: "weekly"
-    groups:
-      minor-and-patch:
-        update-types:
-          - "minor"
-          - "patch"
-
-  - package-ecosystem: "maven"
-    directory: "/websocket/server"
-    schedule:
-      interval: "weekly"
-    groups:
-      minor-and-patch:
-        update-types:
-          - "minor"
-          - "patch"
+      spring:
+        patterns:
+          - "org.springframework*:*"
+          - "io.projectreactor*:*"
+          - "io.micrometer:*"
+        group-by: "dependency-name"
+      rsocket:
+        patterns:
+          - "io.rsocket:*"
+        group-by: "dependency-name"
+      testing:
+        patterns:
+          - "org.junit*:*"
+          - "org.mockito:*"
+          - "org.assertj:*"
+          - "org.hamcrest:*"
+          - "org.awaitility:*"
+        group-by: "dependency-name"
+      database:
+        patterns:
+          - "io.r2dbc:*"
+          - "com.h2database:*"
+        group-by: "dependency-name"
+      lombok:
+        patterns:
+          - "org.projectlombok:*"
+        group-by: "dependency-name"
+      maven-plugins:
+        patterns:
+          - "org.apache.maven.plugins:*"
+          - "org.codehaus.mojo:*"
+        group-by: "dependency-name"
