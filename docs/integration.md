@@ -1,4 +1,4 @@
-# RSocket with Spring Integration
+# Spring Integration
 
 Spring Integration adds first-class RSocket support to its messaging model: an RSocket server can
 act as an inbound gateway in an Integration flow, and an Integration flow can drive an outbound

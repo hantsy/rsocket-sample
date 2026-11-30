@@ -58,9 +58,9 @@ nav:
   - Preface: index.md
   - "Introducing RSocket": rsocket.md
   - "Getting Started": getting-started.md
-  - "RSocket with Spring Security": security.md
+  - "Spring Security": security.md
   - "Server Side RSocketRequester": server-requester.md
-  - "RSocket with Spring Integration": integration.md
+  - "Spring Integration": integration.md
   - Blog:
       - "Using RSocket with Spring Boot": blog/using-rsocket-with-spring-boot.md
       - "Building a CRUD Application": blog/building-a-crud-application.md

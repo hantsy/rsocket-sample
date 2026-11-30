@@ -1,9 +1,9 @@
 !!! note
     This is the original post published on [Medium](https://medium.com/@hantsy/using-rsocket-with-spring-boot-cfc67924d06a),
     it is kept here for reference. The documentation has been restructured since then, the
-    current pages are [The RSocket Protocol](../rsocket.md),
-    [Getting Started with Spring Boot](../getting-started.md) and
-    [RSocket with Spring Integration](../integration.md).
+    current pages are [Introducing RSocket](../rsocket.md),
+    [Getting Started](../getting-started.md) and
+    [Spring Integration](../integration.md).
 
 # Using RSocket with Spring Boot
 

@@ -1,4 +1,4 @@
-# RSocket with Spring Security
+# Spring Security
 
 [Spring Security](https://spring.io/projects/spring-security) is the security framework of the
 Spring ecosystem. It protects an application with a chain of filters that authenticate the

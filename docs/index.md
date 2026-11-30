@@ -17,11 +17,11 @@ connection:
   Java APIs.
 * [Getting Started](getting-started.md) - a client and a server built with the
   Spring Boot RSocket starter.
-* [RSocket with Spring Security](security.md) - securing the setup frame and the routes of the
+* [Spring Security](security.md) - securing the setup frame and the routes of the
   requests.
 * [Server Side RSocketRequester](server-requester.md) - pushing messages from the server to its
   clients.
-* [RSocket with Spring Integration](integration.md) - the Spring Integration inbound and outbound
+* [Spring Integration](integration.md) - the Spring Integration inbound and outbound
   gateway samples.
 
 ## Blog

@@ -14,11 +14,11 @@ the sources live in the [docs](./docs) folder and are published on
 
 * [Getting Started](https://hantsy.github.io/rsocket-sample/getting-started/)
 
-* [RSocket with Spring Security](https://hantsy.github.io/rsocket-sample/security/)
+* [Spring Security](https://hantsy.github.io/rsocket-sample/security/)
 
 * [Server Side RSocketRequester](https://hantsy.github.io/rsocket-sample/server-requester/)
 
-* [RSocket with Spring Integration](https://hantsy.github.io/rsocket-sample/integration/)
+* [Spring Integration](https://hantsy.github.io/rsocket-sample/integration/)
 
 ## Blog
 
