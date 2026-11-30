@@ -12,7 +12,7 @@ Use [Spring Initializr](https://start.spring.io) to generate a project:
 * Spring Boot: 4.2.0
 * Project Metadata:
     * artifact : server
-    * Options/Java : 21
+    * Options/Java : 25
 * Dependencies: RSocket, Lombok
 
 The `spring-boot-starter-rsocket` dependency brings the auto-configurations for the RSocket

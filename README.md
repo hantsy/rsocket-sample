@@ -1,6 +1,6 @@
 # RSocket Sandbox
 
-> The examples are updated to **Spring Boot 4.2** (Spring Framework 7.1, Java 21, Maven 3.10.2).
+> The examples are updated to **Spring Boot 4.2** (Spring Framework 7.1, Java 25, Maven 3.10.2).
 
 Sample codes of RSocket Java and Spring RSocket integration.
 
@@ -87,7 +87,7 @@ The `vanilla` and `security` samples are not split into a client and a server, t
 
 ## Building
 
-Java 21 or later and Maven 3.6.3 or later are required. The `crud/server`, `security` and
+Java 25 or later and Maven 3.6.3 or later are required. The `crud/server`, `security` and
 `vanilla` samples ship the Maven wrapper(3.10.2), so they can be built without a local Maven
 installation.
 

@@ -1,6 +1,6 @@
 # RSocket by Examples
 
-> The samples are updated to **Spring Boot 4.2** (Spring Framework 7.1, Java 21, Maven 3.10.2).
+> The samples are updated to **Spring Boot 4.2** (Spring Framework 7.1, Java 25, Maven 3.10.2).
 
 Sample codes of [RSocket](https://rsocket.io) and Spring RSocket integration.
 
