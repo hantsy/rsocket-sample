@@ -1,5 +1,6 @@
 package com.example.client;
 
+import org.awaitility.Awaitility;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -10,6 +11,8 @@ import org.springframework.http.MediaType;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
 import org.springframework.test.web.reactive.server.WebTestClient;
+
+import java.time.Duration;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -106,6 +109,7 @@ class ClientApplicationTests {
                 .exchange()
                 .expectStatus().isOk();
 
-        assertThat(this.fakeRSocketServer.receivedOn("posts.deleteById.2")).isEqualTo(1);
+        Awaitility.await().atMost(Duration.ofSeconds(5))
+                .untilAsserted(() -> assertThat(this.fakeRSocketServer.receivedOn("posts.deleteById.2")).isEqualTo(1));
     }
 }
