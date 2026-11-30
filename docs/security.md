@@ -8,7 +8,12 @@ Spring Framework through its reactive `SecurityFilterChain` and the reactive
 also ships a dedicated RSocket integration in the `spring-security-rsocket` module, it secures
 the RSocket setup frame and the routes of the requests.
 
-## The dependencies
+## Getting Started
+
+The **security** sample of this repository secures the RSocket setup frame and the routes of
+the requests with Spring Security.
+
+### The dependencies
 
 ```xml
 <dependency>
