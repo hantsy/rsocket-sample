@@ -190,4 +190,90 @@ public RSocketRequester rSocketRequester(RSocketRequester.Builder b,
 }
 ```
 
+## Testing
+
+Every sample ships its own test suite, and the tests do not need any external process.
+
+The client samples are tested against a `FakeRSocketServer`, a `@Controller` with
+`@MessageMapping` handlers that plays the role of the remote server. The fake server is registered
+by a `FakeRSocketServerConfiguration` test configuration, so it runs inside the test context and
+behaves like the real server: the same routes, the same payload types and the same interaction
+models. It also records the routes it received, so the tests can verify which route the client
+used.
+
+```java
+@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
+@Import(FakeRSocketServerConfiguration.class)
+class ClientApplicationTests {
+
+    @LocalServerPort
+    int port;
+
+    @Autowired
+    FakeRSocketServer fakeRSocketServer;
+
+    private WebTestClient webTestClient;
+
+    @DynamicPropertySource
+    static void rsocketClientProperties(DynamicPropertyRegistry registry) {
+        registry.add("rsocket.client.port", () -> FakeRSocketServerConfiguration.PORT);
+    }
+
+    @BeforeEach
+    void setup() {
+        this.webTestClient = WebTestClient.bindToServer()
+                .baseUrl("http://localhost:" + this.port)
+                .build();
+    }
+
+    @Test
+    void shouldGreetByName() {
+        this.webTestClient.get().uri("/name/hantsy")
+                .exchange()
+                .expectStatus().isOk()
+                .expectBody(String.class)
+                .isEqualTo("Hello hantsy, Welcome to RSocket");
+
+        assertThat(this.fakeRSocketServer.receivedOn("greet.hantsy")).isEqualTo(1);
+    }
+}
+```
+
+The server samples are tested with a test-purpose `RSocketRequester` that connects to the running
+server and verifies the result:
+
+```java
+@SpringBootTest(properties = "spring.rsocket.server.port=0")
+class ServerApplicationTests {
+
+    @LocalRSocketServerPort
+    int port;
+
+    @Autowired
+    RSocketRequester.Builder rsocketRequesterBuilder;
+
+    RSocketRequester rsocketRequester;
+
+    @BeforeEach
+    void connect() {
+        this.rsocketRequester = this.rsocketRequesterBuilder
+                .dataMimeType(MimeTypeUtils.APPLICATION_JSON)
+                .connect(TcpClientTransport.create("localhost", this.port))
+                .block();
+    }
+
+    @Test
+    void shouldGreetByName() {
+        String response = this.rsocketRequester.route("greet.hantsy")
+                .data("{\"message\":\"Welcome to RSocket\"}")
+                .retrieveMono(String.class)
+                .block();
+
+        assertThat(response).startsWith("Hello hantsy, Welcome to RSocket");
+    }
+}
+```
+
+All the other samples of this repository follow the same approach.
+
 Check the source codes from [Github](https://github.com/hantsy/rsocket-sample/tree/master).

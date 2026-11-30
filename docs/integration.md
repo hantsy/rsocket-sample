@@ -181,41 +181,6 @@ public Flux<String> uppercase() {
 }
 ```
 
-## Testing
-
-The client samples are tested against a `FakeRSocketServer`, a `@Controller` with
-`@MessageMapping` handlers that plays the role of the remote server. The fake server is registered
-by a `FakeRSocketServerConfiguration` test configuration, so it runs inside the test context and
-behaves like the real server.
-
-The server samples are tested with a test-purpose `RSocketRequester` that connects to the running
-server and verifies the result:
-
-```java
-@SpringBootTest(properties = "spring.rsocket.server.port=0")
-class ServerApplicationTests {
-
-    @LocalRSocketServerPort
-    int port;
-
-    @Autowired
-    RSocketRequester.Builder rsocketRequesterBuilder;
-
-    @Test
-    void shouldUpperCaseTheChannel() {
-        RSocketRequester rsocketRequester = rsocketRequesterBuilder
-                .connect(TcpClientTransport.create("localhost", this.port))
-                .block();
-
-        StepVerifier.create(rsocketRequester.route("/uppercase")
-                        .data(Flux.just("a", "b", "c"))
-                        .retrieveFlux(String.class))
-                .expectNext("A", "B", "C")
-                .verifyComplete();
-    }
-}
-```
-
 See the complete examples and tests in the
 [integration](https://github.com/hantsy/rsocket-sample/tree/master/integration) folder of this
 repository.
