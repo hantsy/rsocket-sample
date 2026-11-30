@@ -1,10 +1,10 @@
-package com.example.consumer;
+package com.example.server;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
 @SpringBootTest
-class ConsumerApplicationTests {
+class ServerApplicationTests {
 
 	@Test
 	void contextLoads() {

@@ -1,4 +1,4 @@
-package com.example.demo;
+package com.example.client;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
@@ -9,7 +9,6 @@ import org.springframework.context.annotation.Lazy;
 import org.springframework.http.MediaType;
 import org.springframework.integration.config.EnableIntegration;
 import org.springframework.integration.dsl.IntegrationFlow;
-import org.springframework.integration.dsl.IntegrationFlows;
 import org.springframework.integration.rsocket.ClientRSocketConnector;
 import org.springframework.integration.rsocket.RSocketInteractionModel;
 import org.springframework.integration.rsocket.dsl.RSockets;
@@ -21,10 +20,10 @@ import java.util.function.Function;
 
 @SpringBootApplication
 @EnableIntegration
-public class DemoApplication {
+public class ClientApplication {
 
     public static void main(String[] args) {
-        SpringApplication.run(DemoApplication.class, args);
+        SpringApplication.run(ClientApplication.class, args);
     }
 
 //    see PR: https://github.com/spring-projects/spring-boot/pull/18834
@@ -37,7 +36,7 @@ public class DemoApplication {
 
     @Bean
     public IntegrationFlow rsocketUpperCaseRequestFlow(ClientRSocketConnector clientRSocketConnector) {
-        return IntegrationFlows
+        return IntegrationFlow
                 .from(Function.class)
                 .handle(RSockets.outboundGateway("/uppercase")
                         .interactionModel((message) -> RSocketInteractionModel.requestChannel)

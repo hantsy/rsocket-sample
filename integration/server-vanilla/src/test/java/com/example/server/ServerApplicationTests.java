@@ -1,7 +1,7 @@
 
 
 
-package com.example.demo;
+package com.example.server;
 
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -12,7 +12,6 @@ import org.springframework.context.annotation.AnnotationConfigApplicationContext
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.integration.dsl.IntegrationFlow;
-import org.springframework.integration.dsl.IntegrationFlows;
 import org.springframework.integration.rsocket.ClientRSocketConnector;
 import org.springframework.integration.rsocket.RSocketInteractionModel;
 import org.springframework.integration.rsocket.ServerRSocketConnector;
@@ -24,9 +23,9 @@ import reactor.test.StepVerifier;
 
 import java.util.function.Function;
 
-@SpringJUnitConfig(classes = {DemoApplication.class, DemoApplicationTests.TestConfig.class})
+@SpringJUnitConfig(classes = {ServerApplication.class, ServerApplicationTests.TestConfig.class})
 @DirtiesContext
-public class DemoApplicationTests {
+public class ServerApplicationTests {
 
     @Autowired
     @Qualifier("rsocketUpperCaseRequestFlow.gateway")
@@ -34,7 +33,7 @@ public class DemoApplicationTests {
 
     @Test
     void testRsocketUpperCaseFlows() {
-        Flux<String> result = this.rsocketUpperCaseFlowFunction.apply(Flux.just("a\n", "b\n", "c\n"));
+        Flux<String> result = this.rsocketUpperCaseFlowFunction.apply(Flux.just("a", "b", "c"));
 
         StepVerifier.create(result)
                 .expectNext("A", "B", "C")
@@ -54,7 +53,7 @@ public class DemoApplicationTests {
 
         @Bean
         public IntegrationFlow rsocketUpperCaseRequestFlow(ClientRSocketConnector clientRSocketConnector) {
-            return IntegrationFlows
+            return IntegrationFlow
                     .from(Function.class)
                     .handle(RSockets.outboundGateway("/uppercase")
                             .interactionModel((message) -> RSocketInteractionModel.requestChannel)

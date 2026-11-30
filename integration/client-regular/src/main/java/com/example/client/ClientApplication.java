@@ -1,4 +1,4 @@
-package com.example.demo;
+package com.example.client;
 
 import io.rsocket.transport.netty.client.TcpClientTransport;
 
@@ -12,10 +12,10 @@ import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
 @SpringBootApplication
-public class DemoApplication {
+public class ClientApplication {
 
     public static void main(String[] args) {
-        SpringApplication.run(DemoApplication.class, args);
+        SpringApplication.run(ClientApplication.class, args);
     }
 
 }

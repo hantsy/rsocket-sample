@@ -11,7 +11,7 @@
 #   testing       - JUnit, Mockito, AssertJ, Hamcrest and Awaitility
 #   database      - R2DBC drivers and H2
 #   lombok        - the Lombok annotation processor
-#   maven-plugins - the Maven plugins declared by the projects
+#   maven         - Maven itself and the Maven plugins declared by the projects
 #
 # The groups use "group-by: dependency-name", so a dependency bump lands as a
 # single pull request that touches every project using it, instead of one
@@ -79,8 +79,9 @@ updates:
         patterns:
           - "org.projectlombok:*"
         group-by: "dependency-name"
-      maven-plugins:
+      maven:
         patterns:
+          - "org.apache.maven:*"
           - "org.apache.maven.plugins:*"
           - "org.codehaus.mojo:*"
         group-by: "dependency-name"

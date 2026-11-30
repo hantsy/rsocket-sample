@@ -1,4 +1,4 @@
-package com.example.demo;
+package com.example.server;
 
 import org.springframework.context.ConfigurableApplicationContext;
 import org.springframework.context.annotation.AnnotationConfigApplicationContext;
@@ -7,7 +7,6 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.core.ResolvableType;
 import org.springframework.integration.config.EnableIntegration;
 import org.springframework.integration.dsl.IntegrationFlow;
-import org.springframework.integration.dsl.IntegrationFlows;
 import org.springframework.integration.rsocket.RSocketInteractionModel;
 import org.springframework.integration.rsocket.ServerRSocketConnector;
 import org.springframework.integration.rsocket.dsl.RSockets;
@@ -17,10 +16,10 @@ import java.io.IOException;
 
 @Configuration
 @EnableIntegration
-public class DemoApplication {
+public class ServerApplication {
 
     public static void main(String[] args) throws IOException {
-        try (ConfigurableApplicationContext ctx = new AnnotationConfigApplicationContext(DemoApplication.class)) {
+        try (ConfigurableApplicationContext ctx = new AnnotationConfigApplicationContext(ServerApplication.class)) {
             System.out.println("Press any key to exit.");
             System.in.read();
         } finally {
@@ -36,7 +35,7 @@ public class DemoApplication {
 
     @Bean
     public IntegrationFlow rsocketUpperCaseFlow(ServerRSocketConnector serverRSocketConnector) {
-        return IntegrationFlows
+        return IntegrationFlow
                 .from(RSockets.inboundGateway("/uppercase")
                         .requestElementType(ResolvableType.forClass(String.class))
                         .interactionModels(RSocketInteractionModel.requestChannel)
