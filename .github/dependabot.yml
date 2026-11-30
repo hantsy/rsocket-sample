@@ -85,3 +85,18 @@ updates:
           - "org.apache.maven.plugins:*"
           - "org.codehaus.mojo:*"
         group-by: "dependency-name"
+
+  # GitHub Actions workflows
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 10
+    assignees:
+      - "hantsy"
+    labels:
+      - "dependencies"
+    groups:
+      actions:
+        patterns:
+          - "*"

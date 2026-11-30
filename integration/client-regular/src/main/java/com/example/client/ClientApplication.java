@@ -2,6 +2,7 @@ package com.example.client;
 
 import io.rsocket.transport.netty.client.TcpClientTransport;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.http.MediaType;
@@ -24,8 +25,10 @@ public class ClientApplication {
 class HelloController {
     Mono<RSocketRequester> requesterMono;
 
-    public HelloController(RSocketRequester.Builder builder) {
-        this.requesterMono = builder.connect(TcpClientTransport.create("localhost", 7000));
+    public HelloController(RSocketRequester.Builder builder,
+            @Value("${rsocket.client.host:localhost}") String host,
+            @Value("${rsocket.client.port:7000}") int port) {
+        this.requesterMono = builder.connect(TcpClientTransport.create(host, port));
     }
 
     @GetMapping(value = "hello", produces = MediaType.TEXT_EVENT_STREAM_VALUE)

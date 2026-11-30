@@ -1,0 +1,32 @@
+name: server-requester-server
+
+on:
+  push:
+    paths:
+      - "server-requester/server/**"
+      - ".github/workflows/server-requester-server.yml"
+    branches:
+      - master
+  pull_request:
+    paths:
+      - "server-requester/server/**"
+      - ".github/workflows/server-requester-server.yml"
+    types:
+      - opened
+      - synchronize
+      - reopened
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Set up Java
+        uses: actions/setup-java@v6
+        with:
+          distribution: "temurin"
+          java-version: 25
+          cache: "maven"
+
+      - name: Build with Maven
+        run: mvn -B -q clean package --file server-requester/server/pom.xml

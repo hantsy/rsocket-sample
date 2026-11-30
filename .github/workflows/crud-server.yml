@@ -1,0 +1,32 @@
+name: crud-server
+
+on:
+  push:
+    paths:
+      - "crud/server/**"
+      - ".github/workflows/crud-server.yml"
+    branches:
+      - master
+  pull_request:
+    paths:
+      - "crud/server/**"
+      - ".github/workflows/crud-server.yml"
+    types:
+      - opened
+      - synchronize
+      - reopened
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Set up Java
+        uses: actions/setup-java@v6
+        with:
+          distribution: "temurin"
+          java-version: 25
+          cache: "maven"
+
+      - name: Build with Maven
+        run: mvn -B -q clean package --file crud/server/pom.xml

@@ -9,6 +9,7 @@ import lombok.Data;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.SpringApplication;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.annotation.Bean;
 import org.springframework.http.MediaType;
@@ -29,9 +30,11 @@ public class ClientApplication {
     }
 
     @Bean
-    public RSocketRequester rSocketRequester(RSocketRequester.Builder b) {
+    public RSocketRequester rSocketRequester(RSocketRequester.Builder b,
+            @Value("${rsocket.client.host:localhost}") String host,
+            @Value("${rsocket.client.port:8081}") int port) {
         return b.dataMimeType(MimeTypeUtils.APPLICATION_JSON)
-                .connect(WebsocketClientTransport.create(URI.create("ws://localhost:8081/rsocket"))).block();
+                .connect(WebsocketClientTransport.create(URI.create("ws://" + host + ":" + port + "/rsocket"))).block();
     }
 
 }

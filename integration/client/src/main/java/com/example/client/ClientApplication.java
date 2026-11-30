@@ -1,6 +1,7 @@
 package com.example.client;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -28,8 +29,10 @@ public class ClientApplication {
 
 //    see PR: https://github.com/spring-projects/spring-boot/pull/18834
     @Bean
-    public ClientRSocketConnector clientRSocketConnector() {
-        ClientRSocketConnector clientRSocketConnector = new ClientRSocketConnector("localhost", 7000);
+    public ClientRSocketConnector clientRSocketConnector(
+            @Value("${rsocket.client.host:localhost}") String host,
+            @Value("${rsocket.client.port:7000}") int port) {
+        ClientRSocketConnector clientRSocketConnector = new ClientRSocketConnector(host, port);
         clientRSocketConnector.setAutoStartup(false);
         return clientRSocketConnector;
     }

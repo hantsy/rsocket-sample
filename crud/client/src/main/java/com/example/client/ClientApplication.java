@@ -5,6 +5,7 @@ import io.rsocket.transport.netty.client.TcpClientTransport;
 import lombok.*;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.SpringApplication;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.annotation.Bean;
 import org.springframework.messaging.rsocket.RSocketRequester;
@@ -22,9 +23,11 @@ public class ClientApplication {
     }
 
     @Bean
-    public RSocketRequester rSocketRequester(RSocketRequester.Builder b) {
+    public RSocketRequester rSocketRequester(RSocketRequester.Builder b,
+            @Value("${rsocket.client.host:localhost}") String host,
+            @Value("${rsocket.client.port:7000}") int port) {
         return b.dataMimeType(MimeTypeUtils.APPLICATION_JSON)
-                .connect(TcpClientTransport.create("localhost", 7000))
+                .connect(TcpClientTransport.create(host, port))
                 .block();
     }
 
