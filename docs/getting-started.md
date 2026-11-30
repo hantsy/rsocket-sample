@@ -24,13 +24,7 @@ spring.rsocket.server.port=7000
 spring.rsocket.server.transport=tcp
 ```
 
-Start the application in the IDE or run `mvn spring-boot:run`, the server is running at
-localhost:7000.
 
-![run](blog/run.png)
-
-> You can also use RSocket with Webflux, just add the extra `spring-boot-starter-webflux` in the
-> project dependencies.
 
 Create a messaging controller, the routes of the requests are declared with `@MessageMapping`.
 
@@ -77,6 +71,14 @@ The `hello` route handles a fire-and-forget request, it returns an empty `Mono`.
 `greet.{name}` route is a request-response handler, `greet-stream` is a request-stream handler
 and `greet-channel` is a request/channel handler. The `{name}` part of the route is bound to the
 `@DestinationVariable` argument.
+
+Start the application in the IDE or run `mvn spring-boot:run`, the server is running at
+localhost:7000.
+
+![run](blog/run.png)
+
+> You can also use RSocket with Webflux, just add the extra `spring-boot-starter-webflux` in the
+> project dependencies.
 
 ## The client
 
@@ -148,11 +150,7 @@ class GreetingController {
 class Greeting {
     String message;
 }
-```
-
-!!! tip
-    The sources of this guide live in the [tcp](https://github.com/hantsy/rsocket-sample/tree/master/tcp) folder of this repository, the
-    [websocket](https://github.com/hantsy/rsocket-sample/tree/master/websocket) sample shows the same application over the WebSocket transport.
+```  
 
 Start the client and the server respectively, then try to access the endpoints by `curl`.
 
@@ -166,9 +164,11 @@ In the output console of the server application, you can see the information lik
 
 As you see, the sent message is received.
 
+Check the example project in the [tcp](https://github.com/hantsy/rsocket-sample/tree/master/tcp) folder of this repository.
+
 ## The WebSocket transport
 
-The **websocket** sample runs the same application over WebSocket. The RSocket endpoint is
+Alternatively, you can use RSocket over WebSocket. The RSocket endpoint is
 mounted on the WebFlux server, so the mapping path has to be declared.
 
 ```properties
@@ -189,6 +189,8 @@ public RSocketRequester rSocketRequester(RSocketRequester.Builder b,
             .block();
 }
 ```
+
+Check the example project in the [websocket](https://github.com/hantsy/rsocket-sample/tree/master/websocket) of this repository.
 
 ## Testing
 
@@ -274,6 +276,6 @@ class ServerApplicationTests {
 }
 ```
 
-All the other samples of this repository follow the same approach.
+In the Spring boot tests, it provides a `@LocalRSocketServerPort` annotation to inject the port of the running server, so the tests can connect to the server without any external process.
 
-Check the source codes from [Github](https://github.com/hantsy/rsocket-sample/tree/master).
+All the other samples of this repository follow the same approach.
