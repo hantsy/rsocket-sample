@@ -81,7 +81,11 @@ updates:
         group-by: "dependency-name"
       maven:
         patterns:
-          - "org.apache.maven:*"
+          - "org.apache.maven.wrapper:*" 
+          - "org.apache.maven:*"  
+        group-by: "dependency-name"
+      maven-plugins:
+        patterns:
           - "org.apache.maven.plugins:*"
           - "org.codehaus.mojo:*"
         group-by: "dependency-name"
